@@ -18,9 +18,7 @@ loadtest/results/
 *.k6-summary.json
 
 # --- Local secrets ---
-# Basic-auth password files and compose env files stay local.
-.htpasswd
-*.htpasswd
+# Env files stay local.
 .env
 .env.*
 !.env.example
