@@ -8,7 +8,7 @@ I built it as part of a home assignment so I'd have something real to play with.
 
 | Folder | What it is |
 |---|---|
-| [`api/`](api/) | The API (Python, FastAPI): `/api/healthz`, `/api/version` and `/api/menu`. The menu is sample data in [`api/app/menu.json`](api/app/menu.json). See [api/README.md](api/README.md). |
+| [`api/`](api/) | The API (Python, FastAPI): `/api/healthz`, `/api/version` and `/api/menu`, plus `/api/secret`, which exists only to have a secret to deliver from AWS Secrets Manager (the shop itself needs none). The menu is sample data in [`api/app/menu.json`](api/app/menu.json). See [api/README.md](api/README.md). |
 | [`web/`](web/) | The one-page site ([`web/site/`](web/site/)): plain HTML, CSS and JavaScript, no build step. It loads the menu from `/api/menu` and shows the running version from `/api/version`. Served by nginx. See [web/README.md](web/README.md). |
 | [`local/`](local/) | Settings used only when running locally: the API's environment file, and the nginx snippet that stands in for the load balancer's `/api` rule. Nothing secret. |
 | [`compose.yaml`](compose.yaml) | Runs the site and the API together locally. |

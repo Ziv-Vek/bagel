@@ -4,6 +4,7 @@ Every route lives under /api, because the load balancer sends /api/* here and
 everything else to the nginx site.
 """
 
+import hashlib
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, FastAPI
@@ -23,6 +24,11 @@ class VersionInfo(BaseModel):
     environment: str
     commit: str
     image_tag: str
+
+
+class SecretInfo(BaseModel):
+    loaded: bool
+    sha256: str | None = None
 
 
 router = APIRouter(prefix="/api")
@@ -52,6 +58,20 @@ def version(settings: SettingsDep) -> VersionInfo:
 def menu() -> Menu:
     """The menu and prices (sample data from menu.json)."""
     return MENU
+
+
+@router.get("/secret")
+def secret(settings: SettingsDep) -> SecretInfo:
+    """Shows that the secret from Secrets Manager reached the pod, without revealing it.
+
+    Returns only the first 8 characters of its SHA-256. The file is read on every
+    request, so a rotated secret shows a new fingerprint without a restart.
+    """
+    try:
+        value = settings.secret_file.read_bytes()
+    except FileNotFoundError:
+        return SecretInfo(loaded=False)
+    return SecretInfo(loaded=True, sha256=hashlib.sha256(value).hexdigest()[:8])
 
 
 app = FastAPI(
