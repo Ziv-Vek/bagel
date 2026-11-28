@@ -1,0 +1,274 @@
+@font-face {
+  font-family: "Shrikhand";
+  src: url("../fonts/shrikhand.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --yolk: #ffd447;
+  --blueberry: #1f2766;
+  --strawberry: #ff5c8a;
+  --crust: #d98a2b;
+  --white: #ffffff;
+
+  --display: "Shrikhand", "Cooper Black", Georgia, serif;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --page-width: 66rem;
+  --gutter: 1.25rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--blueberry);
+  background: var(--white);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+:focus-visible {
+  outline: 3px solid var(--strawberry);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.wrap {
+  max-width: var(--page-width);
+  margin: 0 auto;
+}
+
+.section {
+  padding: clamp(3rem, 7vw, 5rem) var(--gutter);
+}
+
+.section__title {
+  margin: 0 0 1.25rem;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.1;
+}
+
+.hero {
+  overflow: hidden;
+  padding: clamp(3.5rem, 9vw, 7rem) var(--gutter) clamp(3rem, 7vw, 5rem);
+  background: var(--yolk);
+}
+
+.hero__inner {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: 2rem;
+  max-width: var(--page-width);
+  margin: 0 auto;
+}
+
+.hero__title {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(3.5rem, 10.5vw, 8.25rem);
+  line-height: 0.95;
+  transform: rotate(-7deg);
+    transform-origin: 0 50%;
+}
+
+.hero__tagline {
+  max-width: 26ch;
+  margin: 2.75rem 0 1.75rem;
+  font-size: clamp(1.2rem, 2.3vw, 1.45rem);
+  line-height: 1.4;
+}
+
+.hero__bagel {
+  justify-self: center;
+  width: 100%;
+  max-width: 24rem;
+  animation: roll-in 1.3s cubic-bezier(0.2, 0.8, 0.25, 1) both;
+}
+
+@keyframes roll-in {
+  from {
+    transform: translateX(60vw) rotate(320deg);
+  }
+
+  to {
+    transform: translateX(0) rotate(0deg);
+  }
+}
+
+.button {
+  display: inline-block;
+  padding: 0.85em 1.5em;
+  border-radius: 999px;
+  background: var(--blueberry);
+  color: var(--yolk);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--strawberry);
+  color: var(--blueberry);
+}
+
+.about__text {
+  max-width: 60ch;
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.menu {
+  background: var(--blueberry);
+  color: var(--white);
+}
+
+.menu__title {
+  color: var(--yolk);
+}
+
+.menu__content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 2.5rem 3.5rem;
+}
+
+.menu__category {
+  margin: 0 0 0.5rem;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 1.6rem;
+  color: var(--strawberry);
+}
+
+.menu__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu__item {
+  padding: 0.55rem 0;
+}
+
+.menu__line {
+  display: flex;
+  align-items: baseline;
+  margin: 0;
+  font-weight: 650;
+}
+
+.menu__dots {
+  flex: 1;
+  min-width: 1rem;
+  margin: 0 0.5rem;
+  border-bottom: 2px dotted rgb(255 255 255 / 45%);
+}
+
+.menu__price {
+  color: var(--yolk);
+  font-variant-numeric: tabular-nums;
+}
+
+.menu__description {
+  margin: 0.15rem 0 0;
+  font-size: 0.95rem;
+  color: rgb(255 255 255 / 80%);
+}
+
+.menu__status {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.menu__note {
+  margin: 2.5rem 0 0;
+  color: rgb(255 255 255 / 80%);
+}
+
+.visit {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 2rem 3.5rem;
+}
+
+.visit__heading {
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+}
+
+.hours {
+  max-width: 24rem;
+  margin: 0;
+}
+
+.hours__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.45rem 0;
+  border-bottom: 2px dotted rgb(31 39 102 / 25%);
+}
+
+.hours__row dt,
+.hours__row dd {
+  margin: 0;
+}
+
+.address {
+  font-style: normal;
+}
+
+.footer {
+  padding: 2rem var(--gutter);
+  background: var(--yolk);
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+.footer p {
+  margin: 0.25rem 0;
+}
+
+.footer__version {
+  font-size: 0.85rem;
+}
+
+@media (max-width: 46rem) {
+  .hero__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__bagel {
+    max-width: 14rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero__bagel {
+    animation: none;
+  }
+}

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bagel Angle</title>
+  <meta name="description" content="Bagel Angle: bagels boiled, then baked, every morning. An imaginary shop, built as a demo project.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/shrikhand.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__inner">
+      <div class="hero__text">
+        <h1 class="hero__title">Bagel Angle</h1>
+        <p class="hero__tagline">Boiled, then baked, every morning. Crackly outside, chewy inside.</p>
+        <a class="button" href="#menu">See the menu</a>
+      </div>
+      <img class="hero__bagel" src="img/bagel.svg" alt="" width="360" height="360">
+    </div>
+  </header>
+
+  <main>
+    <section class="section" aria-labelledby="about-title">
+      <div class="wrap">
+        <h2 id="about-title" class="section__title">Hello, neighbor</h2>
+        <p class="about__text">
+          We're a small corner shop that still makes bagels the slow way: every one is boiled
+          before it goes in the oven, so the crust crackles and the middle stays chewy.
+          Pick a bagel, pick a spread, and we'll toast it if you like.
+        </p>
+      </div>
+    </section>
+
+    <section id="menu" class="section menu" aria-labelledby="menu-title">
+      <div class="wrap">
+        <h2 id="menu-title" class="section__title menu__title">Menu</h2>
+        <div class="menu__content" data-menu aria-live="polite">
+          <p class="menu__status">Loading the menu…</p>
+        </div>
+        <p class="menu__note">Every bagel can be toasted. Spreads come in a generous scoop.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="visit-title">
+      <div class="wrap">
+        <h2 id="visit-title" class="section__title">Hours and address</h2>
+        <div class="visit">
+          <div>
+            <h3 class="visit__heading">Open</h3>
+            <dl class="hours">
+              <div class="hours__row"><dt>Monday to Friday</dt><dd>6:30 am to 3 pm</dd></div>
+              <div class="hours__row"><dt>Saturday and Sunday</dt><dd>7 am to 2 pm</dd></div>
+            </dl>
+          </div>
+          <div>
+            <h3 class="visit__heading">Find us</h3>
+            <address class="address">214 Everything Avenue<br>Brooklyn, NY 11201</address>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Bagel Angle is an imaginary shop, built as a demo project.</p>
+    <p class="footer__version" data-version hidden></p>
+  </footer>
+</body>
+</html>

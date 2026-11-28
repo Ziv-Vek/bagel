@@ -9,6 +9,7 @@ I built it as part of a home assignment so I'd have something real to play with.
 | Folder | What it is |
 |---|---|
 | [`api/`](api/) | The API (Python, FastAPI): `/api/healthz`, `/api/version` and `/api/menu`. The menu is sample data in [`api/app/menu.json`](api/app/menu.json). See [api/README.md](api/README.md). |
+| [`web/site/`](web/site/) | The one-page site: plain HTML, CSS and JavaScript, no build step. It loads the menu from `/api/menu` and shows the running version from `/api/version`. |
 | [`local/`](local/) | Settings used only when running on a laptop. Nothing secret. |
 
 ## Prerequisites
@@ -33,6 +34,15 @@ The first run takes a few seconds while uv sets things up. Then open:
 
 Stop it with `Ctrl+C`.
 
+## Preview the site
+
+```sh
+cd web/site
+python -m http.server 8000
+```
+
+Then open <http://localhost:8000>. This server only serves the files, with no `/api` behind it, so the menu area says "The menu couldn't be loaded". That's the same message visitors see if the API is down.
+
 ## Test and lint
 
 ```sh
@@ -55,3 +65,7 @@ The full architecture diagram is in [bagel-terraform](https://github.com/Ziv-Vek
 | [bagel-terraform](https://github.com/Ziv-Vek/bagel-terraform) | The AWS and Cloudflare infrastructure, and the **main README** for the whole assignment |
 | [bagel-helm-charts](https://github.com/Ziv-Vek/bagel-helm-charts) | The Helm chart that packages this app for Kubernetes |
 | [bagel-argo-configs](https://github.com/Ziv-Vek/bagel-argo-configs) | What runs where: which version of this app each environment gets |
+
+## Credits
+
+The display font is [Shrikhand](https://github.com/google/fonts/tree/main/ofl/shrikhand) by Jonny Pinhorn, under the SIL Open Font License ([`web/site/fonts/OFL.txt`](web/site/fonts/OFL.txt)). It is served from the site itself, subset to Latin characters.
