@@ -18,6 +18,7 @@ I built it as part of a home assignment so I'd have something real to play with.
 |---|---|---|
 | [Git](https://git-scm.com/) | To clone the repo | — |
 | [uv](https://docs.astral.sh/uv/) | Runs the API on Python 3.13 with the exact package versions locked in `api/uv.lock`. | Windows: `winget install astral-sh.uv`<br>macOS / Linux: `curl -LsSf https://astral.sh/uv/install.sh \| sh` |
+| [Docker](https://docs.docker.com/get-docker/) | Builds and runs the container images | — |
 
 ## Run the API locally
 
@@ -33,6 +34,15 @@ The first run takes a few seconds while uv sets things up. Then open:
 - <http://localhost:8080/api/docs>: interactive docs for every endpoint.
 
 Stop it with `Ctrl+C`.
+
+## Run the API in a container
+
+```sh
+docker build -t bagel-api:local --build-arg GIT_SHA=$(git rev-parse --short HEAD) api
+docker run --rm -p 8080:8080 --read-only --cap-drop ALL -e APP_ENV=local bagel-api:local
+```
+
+The same URLs work, and `/api/version` now shows the commit the image was built from. The flags run it the way Kubernetes will: a read-only filesystem and no Linux capabilities. The image itself runs as a non-root user (uid 10001), and its base images are pinned by digest.
 
 ## Preview the site
 

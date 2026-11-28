@@ -1,0 +1,10 @@
+# Only pyproject.toml, uv.lock, .python-version and app/ are needed to build the image.
+.venv/
+**/__pycache__/
+**/*.py[cod]
+.pytest_cache/
+.ruff_cache/
+tests/
+README.md
+Dockerfile
+.dockerignore
