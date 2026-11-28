@@ -21,7 +21,7 @@ I built it as part of a home assignment so I'd have something real to play with.
 | [uv](https://docs.astral.sh/uv/) | Runs the API on Python 3.13 with the exact package versions locked in `api/uv.lock`. | Windows: `winget install astral-sh.uv`<br>macOS / Linux: `curl -LsSf https://astral.sh/uv/install.sh \| sh` |
 | [Docker](https://docs.docker.com/get-docker/) | Builds and runs the container images | — |
 
-## Run the site and the API
+## Run the site and the API in containers
 
 ```sh
 docker compose up --build
