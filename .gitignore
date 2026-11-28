@@ -1,0 +1,41 @@
+# --- Python (api/) ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# --- Load test output (loadtest/) ---
+loadtest/results/
+*.k6-summary.json
+
+# --- Local secrets ---
+# Basic-auth password files and compose env files stay on the laptop.
+.htpasswd
+*.htpasswd
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# --- Node (only if we ever add a build step for the site) ---
+node_modules/
+
+# --- OS and editors ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*~
