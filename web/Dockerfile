@@ -11,6 +11,4 @@ COPY nginx/bagel.conf.template /etc/nginx/templates/
 COPY site /usr/share/nginx/html
 
 # Basic auth is off by default, so the image also runs without a password file.
-# The filter limits template rendering to our variables, so nginx's own $variables stay untouched.
-ENV BASIC_AUTH=off \
-    NGINX_ENVSUBST_FILTER=^BASIC_AUTH
+ENV BASIC_AUTH=off
