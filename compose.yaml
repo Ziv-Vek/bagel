@@ -1,0 +1,36 @@
+name: bagel
+
+services:
+  api:
+    build: api
+    env_file: local/api.env
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/api/healthz')"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  web:
+    build: web
+    ports: ["8080:8080"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs:
+      - /tmp
+      # Owned by nginx's uid, so the entrypoint can render the config template into it.
+      - /etc/nginx/conf.d:uid=101,gid=101
+    volumes:
+      - ./local/nginx-api-proxy.conf:/etc/nginx/server.d/api-proxy.conf:ro
+    depends_on:
+      # nginx looks up the "api" hostname when it starts, so the API must exist first.
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
+      interval: 5s
+      timeout: 3s
+      retries: 10

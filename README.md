@@ -9,8 +9,9 @@ I built it as part of a home assignment so I'd have something real to play with.
 | Folder | What it is |
 |---|---|
 | [`api/`](api/) | The API (Python, FastAPI): `/api/healthz`, `/api/version` and `/api/menu`. The menu is sample data in [`api/app/menu.json`](api/app/menu.json). See [api/README.md](api/README.md). |
-| [`web/site/`](web/site/) | The one-page site: plain HTML, CSS and JavaScript, no build step. It loads the menu from `/api/menu` and shows the running version from `/api/version`. |
-| [`local/`](local/) | Settings used only when running on a laptop. Nothing secret. |
+| [`web/`](web/) | The one-page site ([`web/site/`](web/site/)): plain HTML, CSS and JavaScript, no build step. It loads the menu from `/api/menu` and shows the running version from `/api/version`. Served by nginx. See [web/README.md](web/README.md). |
+| [`local/`](local/) | Settings used only when running on a laptop: the API's environment file, and the nginx snippet that stands in for the load balancer's `/api` rule. Nothing secret. |
+| [`compose.yaml`](compose.yaml) | Runs the site and the API together on a laptop. |
 
 ## Prerequisites
 
@@ -19,6 +20,14 @@ I built it as part of a home assignment so I'd have something real to play with.
 | [Git](https://git-scm.com/) | To clone the repo | — |
 | [uv](https://docs.astral.sh/uv/) | Runs the API on Python 3.13 with the exact package versions locked in `api/uv.lock`. | Windows: `winget install astral-sh.uv`<br>macOS / Linux: `curl -LsSf https://astral.sh/uv/install.sh \| sh` |
 | [Docker](https://docs.docker.com/get-docker/) | Builds and runs the container images | — |
+
+## Run the site and the API
+
+```sh
+docker compose up --build
+```
+
+Then open <http://localhost:8080>. nginx serves the site and passes `/api/*` to the API container, the same split the load balancer makes in the cloud. Both containers run with a read-only filesystem and no Linux capabilities, as they will on Kubernetes. Stop with `Ctrl+C`.
 
 ## Run the API locally
 
@@ -43,15 +52,6 @@ docker run --rm -p 8080:8080 --read-only --cap-drop ALL -e APP_ENV=local bagel-a
 ```
 
 The same URLs work, and `/api/version` now shows the commit the image was built from. The flags run it the way Kubernetes will: a read-only filesystem and no Linux capabilities. The image itself runs as a non-root user (uid 10001), and its base images are pinned by digest.
-
-## Preview the site
-
-```sh
-cd web/site
-python -m http.server 8000
-```
-
-Then open <http://localhost:8000>. This server only serves the files, with no `/api` behind it, so the menu area says "The menu couldn't be loaded". That's the same message visitors see if the API is down.
 
 ## Test and lint
 
