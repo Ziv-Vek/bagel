@@ -1,0 +1,14 @@
+{
+  "currency": "USD",
+  "items": [
+    { "name": "Sesame", "description": "Toasted sesame on a chewy, boiled-then-baked crust", "category": "bagels", "price": "3.50" },
+    { "name": "Everything", "description": "Sesame, poppy, garlic, onion and sea salt", "category": "bagels", "price": "3.75" },
+    { "name": "Plain", "description": "The honest one", "category": "bagels", "price": "3.25" },
+    { "name": "Cinnamon raisin", "description": "Sweet, with plump raisins", "category": "bagels", "price": "3.75" },
+    { "name": "Plain cream cheese", "description": "", "category": "spreads", "price": "1.75" },
+    { "name": "Scallion cream cheese", "description": "", "category": "spreads", "price": "2.25" },
+    { "name": "Lox", "description": "Cold-smoked salmon, capers, red onion", "category": "spreads", "price": "6.50" },
+    { "name": "Drip coffee", "description": "", "category": "drinks", "price": "2.50" },
+    { "name": "Fresh orange juice", "description": "", "category": "drinks", "price": "4.00" }
+  ]
+}
