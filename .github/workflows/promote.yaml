@@ -41,8 +41,8 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
       - name: Check the commit is on main
+        # The checkout already fetched every branch (fetch-depth: 0), so origin/main is current.
         run: |
-          git fetch -q origin main
           if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
             echo "::error::${GITHUB_SHA::7} isn't on main. Only commits merged to main are promoted."
             exit 1
