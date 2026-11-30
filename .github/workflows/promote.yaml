@@ -48,18 +48,29 @@ jobs:
             exit 1
           fi
 
+      - name: Check out bagel-argo-configs
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Ziv-Vek/bagel-argo-configs
+          ssh-key: ${{ secrets.ARGO_CONFIGS_DEPLOY_KEY }}
+          path: argo-configs
+
+      # Staging is open only to allowlisted addresses, so CI can't ask it what it runs. It checks what
+      # staging was given in Git instead; the release manager checks staging is healthy in ArgoCD
+      # before the manual production sync.
       - name: Check staging got this commit first
         if: steps.target.outputs.environment == 'production'
         env:
           SHORT_SHA: ${{ steps.target.outputs.short-sha }}
+          TAG: ${{ steps.target.outputs.tag }}
         run: |
           if ! git tag --points-at "$GITHUB_SHA" | grep -q '^stag_'; then
             echo "::error::${SHORT_SHA} has no stag_* tag. Promote it to staging first."
             exit 1
           fi
-          running="$(curl -fsS https://staging.bagelangle.com/api/version)"
-          if ! grep -qF "\"commit\":\"${SHORT_SHA}\"" <<< "${running// /}"; then
-            echo "::error::Staging doesn't run ${SHORT_SHA} (it reports: ${running}). Wait for its sync, then re-run."
+          staging_tag="$(yq '.global.image.tag' argo-configs/bagel/values-staging.yaml)"
+          if [ "$staging_tag" != "$TAG" ]; then
+            echo "::error::Staging is set to ${staging_tag}, not ${TAG}. Promote ${SHORT_SHA} to staging first."
             exit 1
           fi
 
@@ -95,13 +106,6 @@ jobs:
             aws ecr put-image --repository-name "$repo" --image-tag "$release" --image-manifest "$manifest" >/dev/null
             echo "Tagged ${repo}:${TAG} as ${release}." >> "$GITHUB_STEP_SUMMARY"
           done
-
-      - name: Check out bagel-argo-configs
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: Ziv-Vek/bagel-argo-configs
-          ssh-key: ${{ secrets.ARGO_CONFIGS_DEPLOY_KEY }}
-          path: argo-configs
 
       - name: Write the image tag into the environment's values
         working-directory: argo-configs

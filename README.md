@@ -85,7 +85,7 @@ The images built for a commit move to staging and production by tagging that com
 | Tag | Checks | Then |
 |---|---|---|
 | `stag_<anything>` | The commit is on `main`; both images exist in ECR | Writes the image tag into `values-staging.yaml`. ArgoCD deploys it. |
-| `prod_<version>`, e.g. `prod_1.2.0` | The same, plus: the commit also has a `stag_*` tag, and `https://staging.bagelangle.com/api/version` reports this commit, so staging really runs it | Adds the release tag `v<version>` to both images in ECR, and writes the image tag into `values-production.yaml`. Production syncs by hand in ArgoCD. |
+| `prod_<version>`, e.g. `prod_1.2.0` | The same, plus: the commit also has a `stag_*` tag, and staging's values in bagel-argo-configs hold this commit's image. (Staging is open only to allowlisted addresses, so CI can't ask it directly; the release manager checks staging in ArgoCD before syncing production.) | Adds the release tag `v<version>` to both images in ECR, and writes the image tag into `values-production.yaml`. Production syncs by hand in ArgoCD. |
 
 ```sh
 git tag stag_2026-12-01 <commit> && git push origin stag_2026-12-01
