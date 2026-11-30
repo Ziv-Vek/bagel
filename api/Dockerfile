@@ -19,6 +19,13 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 
 FROM python:3.13.18-slim-trixie@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 AS runtime
 
+# libzstd1: a security fix the pinned base image doesn't include yet; drop the line once it does.
+# pip: the app runs from the venv built above, and pip's bundled packages carry known vulnerabilities.
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends libzstd1=1.5.7+dfsg-1+deb13u1 \
+ && rm -rf /var/lib/apt/lists/* \
+ && python -m pip uninstall --yes --root-user-action=ignore pip
+
 # A numeric uid, so Kubernetes can verify runAsNonRoot.
 RUN groupadd --gid 10001 app \
  && useradd --uid 10001 --gid 10001 --no-create-home --shell /usr/sbin/nologin app
