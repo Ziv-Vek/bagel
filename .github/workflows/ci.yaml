@@ -170,3 +170,29 @@ jobs:
             docker push "$remote"
           fi
           echo "Image: \`${remote}\`" >> "$GITHUB_STEP_SUMMARY"
+
+  deploy-dev:
+    name: Deploy to dev
+    needs: image
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    # One writer at a time to bagel-argo-configs, shared with the promotion workflow.
+    concurrency:
+      group: argo-configs-write
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+
+      - name: Check out bagel-argo-configs
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Ziv-Vek/bagel-argo-configs
+          ssh-key: ${{ secrets.ARGO_CONFIGS_DEPLOY_KEY }}
+          path: argo-configs
+
+      - name: Write the image tag into the dev values
+        working-directory: argo-configs
+        run: ../.github/scripts/set-image-tag.sh dev "sha-${GITHUB_SHA::7}"

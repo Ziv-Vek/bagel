@@ -1,0 +1,111 @@
+name: Promote
+
+# stag_* deploys a commit's images to staging; prod_* deploys them to production. Nothing is
+# rebuilt: the tag only moves the images CI already pushed for that commit (D34).
+on:
+  push:
+    tags: ["stag_*", "prod_*"]
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: argo-configs-write
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: us-east-1
+
+jobs:
+  promote:
+    name: Promote ${{ github.ref_name }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Decide the environment
+        id: target
+        run: |
+          case "$GITHUB_REF_NAME" in
+            stag_*) env_name=staging ;;
+            prod_*) env_name=production ;;
+          esac
+          {
+            echo "environment=${env_name}"
+            echo "short-sha=${GITHUB_SHA::7}"
+            echo "tag=sha-${GITHUB_SHA::7}"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Check the commit is on main
+        run: |
+          git fetch -q origin main
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "::error::${GITHUB_SHA::7} isn't on main. Only commits merged to main are promoted."
+            exit 1
+          fi
+
+      - name: Check staging got this commit first
+        if: steps.target.outputs.environment == 'production'
+        env:
+          SHORT_SHA: ${{ steps.target.outputs.short-sha }}
+        run: |
+          if ! git tag --points-at "$GITHUB_SHA" | grep -q '^stag_'; then
+            echo "::error::${SHORT_SHA} has no stag_* tag. Promote it to staging first."
+            exit 1
+          fi
+          running="$(curl -fsS https://staging.bagelangle.com/api/version)"
+          if ! grep -qF "\"commit\":\"${SHORT_SHA}\"" <<< "${running// /}"; then
+            echo "::error::Staging doesn't run ${SHORT_SHA} (it reports: ${running}). Wait for its sync, then re-run."
+            exit 1
+          fi
+
+      - name: Log in to AWS
+        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Check both images exist
+        env:
+          TAG: ${{ steps.target.outputs.tag }}
+        run: |
+          for component in web api; do
+            aws ecr describe-images --repository-name "bagel/${component}" --image-ids imageTag="$TAG" \
+              --query 'imageDetails[0].imageTags' --output text
+          done
+
+      - name: Add the release tag
+        if: steps.target.outputs.environment == 'production'
+        env:
+          TAG: ${{ steps.target.outputs.tag }}
+        run: |
+          release="v${GITHUB_REF_NAME#prod_}"
+          for component in web api; do
+            repo="bagel/${component}"
+            if aws ecr describe-images --repository-name "$repo" --image-ids imageTag="$release" >/dev/null 2>&1; then
+              echo "${repo}:${release} already exists."
+              continue
+            fi
+            manifest="$(aws ecr batch-get-image --repository-name "$repo" --image-ids imageTag="$TAG" \
+              --query 'images[0].imageManifest' --output text)"
+            aws ecr put-image --repository-name "$repo" --image-tag "$release" --image-manifest "$manifest" >/dev/null
+            echo "Tagged ${repo}:${TAG} as ${release}." >> "$GITHUB_STEP_SUMMARY"
+          done
+
+      - name: Check out bagel-argo-configs
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Ziv-Vek/bagel-argo-configs
+          ssh-key: ${{ secrets.ARGO_CONFIGS_DEPLOY_KEY }}
+          path: argo-configs
+
+      - name: Write the image tag into the environment's values
+        working-directory: argo-configs
+        env:
+          ENVIRONMENT: ${{ steps.target.outputs.environment }}
+          TAG: ${{ steps.target.outputs.tag }}
+        run: ../.github/scripts/set-image-tag.sh "$ENVIRONMENT" "$TAG"

@@ -72,10 +72,29 @@ uv run ruff format --check
 | Lint and test | ruff and pytest for the API, htmlhint for the site |
 | Image (web, api) | hadolint; a build with layer caching per image; `nginx -t` for the site; a smoke test with a read-only filesystem and no capabilities; a check that `/api/version` reports the commit; a Trivy scan that fails on fixable critical or high vulnerabilities |
 | | On a push to `main` only: push the image to ECR as `sha-<first 7 characters of the commit>` |
+| Deploy to dev | On a push to `main` only, after both images: write the new tag into `bagel/values-dev.yaml` in [bagel-argo-configs](https://github.com/Ziv-Vek/bagel-argo-configs). ArgoCD deploys it to dev within a minute. |
 
 - **No stored AWS key:** the push assumes the `bagel-ci` role through GitHub OIDC (its ARN is the `AWS_ROLE_ARN` repository variable). Pull requests never get AWS access. The role is defined in [bagel-terraform](https://github.com/Ziv-Vek/bagel-terraform).
 - **One build per commit:** ECR tags are immutable, so a re-run for the same commit keeps the image already there.
 - **Pinned actions:** every action is pinned to a commit SHA, with its version in a comment, and the Trivy scanner to an explicit version. Tags can be moved: in March 2026 the trivy-action tags were force-pushed to credential-stealing code.
+
+## Promotion
+
+The images built for a commit move to staging and production by tagging that commit. Nothing is rebuilt. [`promote.yaml`](.github/workflows/promote.yaml) runs on the tag:
+
+| Tag | Checks | Then |
+|---|---|---|
+| `stag_<anything>` | The commit is on `main`; both images exist in ECR | Writes the image tag into `values-staging.yaml`. ArgoCD deploys it. |
+| `prod_<version>`, e.g. `prod_1.2.0` | The same, plus: the commit also has a `stag_*` tag, and `https://staging.bagelangle.com/api/version` reports this commit, so staging really runs it | Adds the release tag `v<version>` to both images in ECR, and writes the image tag into `values-production.yaml`. Production syncs by hand in ArgoCD. |
+
+```sh
+git tag stag_2026-12-01 <commit> && git push origin stag_2026-12-01
+git tag prod_1.0.0 <commit> && git push origin prod_1.0.0
+```
+
+- **Writing to bagel-argo-configs:** the deploy jobs use an SSH deploy key with write access to that one repo (the `ARGO_CONFIGS_DEPLOY_KEY` secret). The shared script [`set-image-tag.sh`](.github/scripts/set-image-tag.sh) changes one line, commits as `github-actions[bot]`, and retries the push after a rebase. A re-run that finds the tag already set changes nothing.
+- **One writer at a time:** the dev deploy and the promotions share a concurrency group.
+- **Rollback:** `git revert` the image-tag commit in bagel-argo-configs (then sync production by hand), or promote an older commit with a new tag.
 
 ## How it runs
 
