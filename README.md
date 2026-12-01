@@ -13,6 +13,8 @@ I built it as part of a home assignment so I'd have something real to play with.
 | [`local/`](local/) | Settings used only when running locally: the API's environment file, and the nginx snippet that stands in for the load balancer's `/api` rule. Nothing secret. |
 | [`compose.yaml`](compose.yaml) | Runs the site and the API together locally. |
 | [`.github/workflows/`](.github/workflows/) | CI: lint, test, build and scan both images, and push them to ECR. See [CI](#ci). |
+| [`loadtest/`](loadtest/) | The k6 load test, run as a Job inside the cluster, and the raw results of each run. |
+| [`docs/load-test.md`](docs/load-test.md) | How the load test was run, what it measured, and how the requests, limits and autoscaling values follow from it. |
 
 ## Prerequisites
 
@@ -99,6 +101,8 @@ git tag prod_1.0.0 <commit> && git push origin prod_1.0.0
 ## How it runs
 
 In the cloud, the load balancer sends every `/api/*` request to the API and everything else to the nginx site. That's why all API routes start with `/api`. The page asks the API for the menu and for the running version.
+
+One API pod serves about 1000 requests a second and one nginx pod at least 4000; their sizes and autoscaling come from the [load test](docs/load-test.md).
 
 ## Related repositories
 

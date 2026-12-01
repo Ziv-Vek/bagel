@@ -1,0 +1,61 @@
+# A k6 run as a Job next to the app (docs/load-test.md). loadtest/run.sh fills in NAME, K6_CPU and
+# K6_MEMORY, and adds the run's settings (TARGET, MODE, RATES...) as environment variables.
+# The label role: loadtest is what the namespace's network policies let in on 8080.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: NAME
+  labels:
+    role: loadtest
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 3600
+  template:
+    metadata:
+      labels:
+        role: loadtest
+    spec:
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 12345
+        seccompProfile:
+          type: RuntimeDefault
+      # Keep k6 off the nodes running the app, so it doesn't compete with what it measures.
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                topologyKey: kubernetes.io/hostname
+                labelSelector:
+                  matchExpressions:
+                    - key: app.kubernetes.io/instance
+                      operator: In
+                      values: [bagel]
+      containers:
+        - name: k6
+          image: grafana/k6:2.4.0
+          args: ["run", "--quiet", "/scripts/k6.js"]
+          resources:
+            requests:
+              cpu: K6_CPU
+              memory: 128Mi
+            limits:
+              memory: K6_MEMORY
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: scripts
+              mountPath: /scripts
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: scripts
+          configMap:
+            name: k6-script
+        - name: tmp
+          emptyDir: {}
