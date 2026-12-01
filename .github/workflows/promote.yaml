@@ -1,7 +1,7 @@
 name: Promote
 
 # stag_* deploys a commit's images to staging; prod_* deploys them to production. Nothing is
-# rebuilt: the tag only moves the images CI already pushed for that commit (D34).
+# rebuilt: the tag only moves the images CI already pushed for that commit.
 on:
   push:
     tags: ["stag_*", "prod_*"]

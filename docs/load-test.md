@@ -112,4 +112,4 @@ The values are in [`bagel-argo-configs/bagel/values-*.yaml`](https://github.com/
 - **`/api/menu` reads from memory.** An endpoint with a database (an order, a payment) would be far slower per request and would need its own test.
 - **nginx's real limit is unknown**: above 4000 requests/s, k6 was the limit.
 - **Granularity:** metrics-server averages CPU over ~15 s; read the CPU figures as ±10%. Each test ran once, on one pod.
-- **Spot `t3` nodes** in `unlimited` mode: no throttling during the tests, a few cents of surplus credits.
+- **Spot `t3` nodes** (dev's nodes at the time) in `unlimited` mode: no throttling during the tests, a few cents of surplus credits.

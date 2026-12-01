@@ -87,7 +87,7 @@ The images built for a commit move to staging and production by tagging that com
 | Tag | Checks | Then |
 |---|---|---|
 | `stag_<anything>` | The commit is on `main`; both images exist in ECR | Writes the image tag into `values-staging.yaml`. ArgoCD deploys it. |
-| `prod_<version>`, e.g. `prod_1.2.0` | The same, plus: the commit also has a `stag_*` tag, and staging's values in bagel-argo-configs hold this commit's image. (Staging is open only to allowlisted addresses, so CI can't ask it directly; the release manager checks staging in ArgoCD before syncing production.) | Adds the release tag `v<version>` to both images in ECR, and writes the image tag into `values-production.yaml`. Production syncs by hand in ArgoCD. |
+| `prod_<version>`, e.g. `prod_1.2.0` | The same, plus: the commit also has a `stag_*` tag, and staging's values in bagel-argo-configs hold this commit's image. (Staging is for the team only, so CI can't ask it directly; the release manager checks staging in ArgoCD before syncing production.) | Adds the release tag `v<version>` to both images in ECR, and writes the image tag into `values-production.yaml`. Production syncs by hand in ArgoCD. |
 
 ```sh
 git tag stag_2026-12-01 <commit> && git push origin stag_2026-12-01
@@ -108,7 +108,7 @@ One API pod serves about 1000 requests a second and one nginx pod at least 4000;
 
 | Repo | Role |
 |---|---|
-| [bagel-terraform](https://github.com/Ziv-Vek/bagel-terraform) | The AWS and Cloudflare infrastructure |
+| [bagel-terraform](https://github.com/Ziv-Vek/bagel-terraform) | The AWS and Cloudflare infrastructure, and the main README for the whole project (architecture, setup, decisions) |
 | [bagel-helm-charts](https://github.com/Ziv-Vek/bagel-helm-charts) | The Helm chart that packages this app for Kubernetes |
 | [bagel-argo-configs](https://github.com/Ziv-Vek/bagel-argo-configs) | What runs where: which version of this app each environment gets |
 
