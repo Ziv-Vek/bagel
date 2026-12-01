@@ -1,0 +1,414 @@
+06:22:23
+bagel-web-5c8f8d8b89-m5khr   1m    3Mi   
+error: metrics not available yet
+06:22:32
+bagel-web-5c8f8d8b89-m5khr   1m    3Mi   
+k6 api-steady-k2fdq   23m   15Mi   
+k6 web-steady-p47q9   28m   15Mi   
+06:22:39
+bagel-web-5c8f8d8b89-m5khr   1m    3Mi   
+k6 api-steady-k2fdq   23m   15Mi   
+k6 web-steady-p47q9   28m   15Mi   
+06:22:48
+bagel-web-5c8f8d8b89-m5khr   1m    3Mi   
+k6 api-steady-k2fdq   23m   15Mi   
+k6 web-steady-p47q9   17m   15Mi   
+06:22:55
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   23m   15Mi   
+k6 web-steady-p47q9   17m   15Mi   
+06:23:03
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   23m   15Mi   
+k6 web-steady-p47q9   17m   15Mi   
+06:23:12
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   23m   15Mi   
+k6 web-steady-p47q9   17m   15Mi   
+06:23:19
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   22m   15Mi   
+k6 web-steady-p47q9   20m   15Mi   
+06:23:28
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   22m   15Mi   
+k6 web-steady-p47q9   20m   15Mi   
+06:23:34
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   22m   15Mi   
+k6 web-steady-p47q9   18m   16Mi   
+06:23:45
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   22m   15Mi   
+k6 web-steady-p47q9   18m   16Mi   
+06:23:50
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   22m   16Mi   
+k6 web-steady-p47q9   23m   17Mi   
+06:24:01
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   22m   16Mi   
+k6 web-steady-p47q9   23m   17Mi   
+06:24:05
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   21m   15Mi   
+k6 web-steady-p47q9   22m   17Mi   
+06:24:18
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+06:24:21
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+-steady-p47q9   22m   17Mi   
+k6 api-steady-k2fdq   22m   16Mi   
+k6 web-steady-p47q9   22m   17Mi   
+06:24:34
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+06:24:37
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+-steady-p47q9   21m   17Mi   
+k6 api-steady-k2fdq   23m   17Mi   
+k6 web-steady-p47q9   21m   17Mi   
+06:24:51
+bagel-webbagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   22m   17Mi   
+k6 web-steady-p47q9   22m   17Mi   
+k6 api-steady-k2fdq   22m   17Mi   
+k6 web-steady-p47q9   22m   17Mi   
+06:25:09
+bagel-webbagel-web-5c8f8d8   4m    3Mi   
+  3Mi   
+k6 api-steady-k2fdq   22m   17Mi   
+k6 web-steady-p47q9   19m   17Mi   
+k6 api-steady-k2fdq   22m   17Mi   
+k6 web-steady-p47q9   19m   17Mi   
+06:25:25
+bagel-webbagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   21m   17Mi   
+k6 web-steady-p47q9   17m   17Mi   
+k6 api-steady-k2fdq   21m   17Mi   
+k6 web-steady-p47q9   17m   17Mi   
+06:25:40
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+06:25:42
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+-steady-p47q9   20m   17Mi   
+k6 api-steady-k2fdq   22m   17Mi   
+k6 web-steady-p47q9   20m   17Mi   
+06:25:56
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+06:25:59
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+-steady-p47q9   18m   17Mi   
+k6 api-steady-k2fdq   21m   17Mi   
+k6 web-steady-p47q9   18m   17Mi   
+06:26:12
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+06:26:16
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+-steady-p47q9   16m   17Mi   
+k6 api-steady-k2fdq   22m   17Mi   
+k6 web-steady-p47q9   16m   17Mi   
+06:26:28
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   22m   17Mi   
+k6 web-steady-p47q9   17m   18Mi   
+06:26:33
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   22m   17Mi   
+k6 web-steady-p47q9   22m   18Mi   
+06:26:44
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   22m   17Mi   
+k6 web-steady-p47q9   22m   18Mi   
+06:26:49
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   22m   17Mi   
+k6 web-steady-p47q9   22m   17Mi   
+06:27:00
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   22m   17Mi   
+k6 web-steady-p47q9   22m   17Mi   
+06:27:06
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   22m   17Mi   
+k6 web-steady-p47q9   22m   18Mi   
+06:27:16
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   22m   17Mi   
+k6 web-steady-p47q9   22m   18Mi   
+06:27:22
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   22m   17Mi   
+k6 web-steady-p47q9   22m   18Mi   
+06:27:31
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   22m   17Mi   
+k6 web-steady-p47q9   22m   18Mi   
+06:27:39
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   22m   17Mi   
+k6 web-steady-p47q9   21m   18Mi   
+06:27:47
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   22m   18Mi   
+k6 web-steady-p47q9   21m   18Mi   
+06:27:55
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   22m   18Mi   
+k6 web-steady-p47q9   21m   18Mi   
+06:28:02
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   22m   18Mi   
+k6 web-steady-p47q9   21m   18Mi   
+06:28:12
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   22m   18Mi   
+k6 web-steady-p47q9   21m   18Mi   
+06:28:18
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   21m   18Mi   
+k6 web-steady-p47q9   23m   18Mi   
+06:28:28
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   21m   18Mi   
+k6 web-steady-p47q9   23m   18Mi   
+06:28:33
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   21m   18Mi   
+k6 web-steady-p47q9   21m   18Mi   
+06:28:45
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   21m   18Mi   
+k6 web-steady-p47q9   21m   18Mi   
+06:28:48
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   21m   18Mi   
+k6 web-steady-p47q9   18m   18Mi   
+06:29:01
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+06:29:04
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+-steady-p47q9   18m   18Mi   
+k6 api-steady-k2fdq   22m   18Mi   
+k6 web-steady-p47q9   18m   18Mi   
+06:29:17
+bagel-webbagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   22m   18Mi   
+k6 web-steady-p47q9   19m   18Mi   
+k6 api-steady-k2fdq   22m   18Mi   
+k6 web-steady-p47q9   19m   18Mi   
+06:29:34
+bagel-webbagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   23m   18Mi   
+k6 web-steady-p47q9   19m   18Mi   
+k6 api-steady-k2fdq   23m   18Mi   
+k6 web-steady-p47q9   19m   18Mi   
+06:29:50
+bagel-webbagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   22m   18Mi   
+k6 web-steady-p47q9   17m   18Mi   
+k6 api-steady-k2fdq   22m   18Mi   
+k6 web-steady-p47q9   17m   18Mi   
+06:30:05
+bagel-webbagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   22m   18Mi   
+k6 web-steady-p47q9   18m   18Mi   
+k6 api-steady-k2fdq   22m   18Mi   
+k6 web-steady-p47q9   18m   18Mi   
+06:30:21
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+06:30:25
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+-steady-p47q9   22m   18Mi   
+k6 api-steady-k2fdq   22m   18Mi   
+k6 web-steady-p47q9   22m   18Mi   
+06:30:36
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   22m   18Mi   
+k6 web-steady-p47q9   21m   18Mi   
+06:30:41
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   22m   18Mi   
+k6 web-steady-p47q9   21m   18Mi   
+06:30:52
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   23m   18Mi   
+k6 web-steady-p47q9   18m   18Mi   
+06:30:57
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   23m   18Mi   
+k6 web-steady-p47q9   18m   18Mi   
+06:31:08
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   23m   18Mi   
+k6 web-steady-p47q9   18m   18Mi   
+06:31:13
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   23m   18Mi   
+k6 web-steady-p47q9   18m   18Mi   
+06:31:23
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   22m   18Mi   
+k6 web-steady-p47q9   22m   18Mi   
+06:31:30
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   22m   18Mi   
+k6 web-steady-p47q9   22m   18Mi   
+06:31:38
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   22m   18Mi   
+k6 web-steady-p47q9   22m   18Mi   
+06:31:46
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   22m   18Mi   
+k6 web-steady-p47q9   22m   18Mi   
+06:31:54
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   23m   19Mi   
+k6 web-steady-p47q9   22m   18Mi   
+06:32:03
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   22m   19Mi   
+k6 web-steady-p47q9   20m   19Mi   
+06:32:10
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   22m   19Mi   
+k6 web-steady-p47q9   20m   19Mi   
+06:32:19
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   23m   19Mi   
+k6 web-steady-p47q9   17m   19Mi   
+06:32:25
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   23m   19Mi   
+k6 web-steady-p47q9   17m   19Mi   
+06:32:35
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   22m   19Mi   
+k6 web-steady-p47q9   18m   19Mi   
+06:32:40
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   22m   19Mi   
+k6 web-steady-p47q9   18m   19Mi   
+06:32:51
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   22m   19Mi   
+k6 web-steady-p47q9   16m   19Mi   
+06:32:56
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   22m   19Mi   
+k6 web-steady-p47q9   16m   19Mi   
+06:33:07
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   22m   19Mi   
+k6 web-steady-p47q9   19m   19Mi   
+06:33:11
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   22m   19Mi   
+k6 web-steady-p47q9   19m   19Mi   
+06:33:24
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+06:33:27
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+-steady-p47q9   21m   19Mi   
+k6 api-steady-k2fdq   22m   19Mi   
+k6 web-steady-p47q9   21m   19Mi   
+06:33:40
+bagel-webbagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   21m   19Mi   
+k6 web-steady-p47q9   17m   19Mi   
+k6 api-steady-k2fdq   21m   19Mi   
+k6 web-steady-p47q9   17m   19Mi   
+06:33:58
+bagel-webbagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   22m   19Mi   
+k6 web-steady-p47q9   22m   19Mi   
+k6 api-steady-k2fdq   22m   19Mi   
+k6 web-steady-p47q9   22m   19Mi   
+06:34:16
+bagel-webbagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   21m   19Mi   
+k6 web-steady-p47q9   22m   19Mi   
+k6 api-steady-k2fdq   21m   19Mi   
+k6 web-steady-p47q9   22m   19Mi   
+06:34:34
+bagel-webbagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   22m   19Mi   
+k6 web-steady-p47q9   22m   19Mi   
+k6 api-steady-k2fdq   22m   19Mi   
+k6 web-steady-p47q9   22m   19Mi   
+06:34:51
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+06:34:55
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+-steady-p47q9   17m   19Mi   
+k6 api-steady-k2fdq   22m   19Mi   
+k6 web-steady-p47q9   17m   19Mi   
+06:35:09
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+06:35:13
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+-steady-p47q9   16m   19Mi   
+k6 api-steady-k2fdq   22m   19Mi   
+k6 web-steady-p47q9   16m   19Mi   
+06:35:25
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   22m   19Mi   
+k6 web-steady-p47q9   20m   19Mi   
+06:35:30
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   22m   19Mi   
+k6 web-steady-p47q9   20m   19Mi   
+06:35:40
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+06:35:47
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+-steady-p47q9   22m   20Mi   
+k6 api-steady-k2fdq   22m   20Mi   
+k6 web-steady-p47q9   22m   20Mi   
+06:35:59
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   22m   20Mi   
+k6 web-steady-p47q9   22m   20Mi   
+06:36:03
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   23m   20Mi   
+k6 web-steady-p47q9   18m   19Mi   
+06:36:14
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   23m   20Mi   
+k6 web-steady-p47q9   18m   19Mi   
+06:36:20
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   22m   19Mi   
+k6 web-steady-p47q9   18m   19Mi   
+06:36:30
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   22m   19Mi   
+k6 web-steady-p47q9   18m   19Mi   
+06:36:36
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   22m   19Mi   
+k6 web-steady-p47q9   20m   20Mi   
+06:36:45
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   22m   19Mi   
+k6 web-steady-p47q9   20m   20Mi   
+06:36:53
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   22m   19Mi   
+k6 web-steady-p47q9   16m   19Mi   
+06:37:00
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   22m   19Mi   
+k6 web-steady-p47q9   16m   19Mi   
+06:37:09
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   21m   20Mi   
+k6 web-steady-p47q9   17m   19Mi   
+06:37:15
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+k6 api-steady-k2fdq   21m   20Mi   
+k6 web-steady-p47q9   17m   19Mi   
+06:37:26
+bagel-web-5c8f8d8b89-m5khr   4m    3Mi   
+error: Metrics not available for pod dev/api-steady-k2fdq, age: 15m13.5330053s

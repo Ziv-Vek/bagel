@@ -1,0 +1,10 @@
+time="2026-11-30T22:54:12Z" level=warning msg="Insufficient VUs, reached 300 active VUs and cannot initialize more" executor=constant-arrival-rate scenario=rate_1000
+time="2026-11-30T22:58:41Z" level=warning msg="Insufficient VUs, reached 300 active VUs and cannot initialize more" executor=constant-arrival-rate scenario=rate_5000
+time="2026-11-30T22:59:21Z" level=warning msg="Insufficient VUs, reached 300 active VUs and cannot initialize more" executor=constant-arrival-rate scenario=rate_6000
+RESULT {"scenario":"rate_1000","target_rps":1000,"achieved_rps":983.7,"requests":44268,"p50_ms":0.5,"p95_ms":0.8,"p99_ms":2.5,"error_rate":0,"dropped":733,"pass":false}
+RESULT {"scenario":"rate_2000","target_rps":2000,"achieved_rps":1999.8,"requests":89992,"p50_ms":0.5,"p95_ms":0.8,"p99_ms":2.6,"error_rate":0,"dropped":6,"pass":true}
+RESULT {"scenario":"rate_3000","target_rps":3000,"achieved_rps":2995.5,"requests":134797,"p50_ms":0.5,"p95_ms":1.9,"p99_ms":8.1,"error_rate":0,"dropped":205,"pass":true}
+RESULT {"scenario":"rate_4000","target_rps":4000,"achieved_rps":3985.4,"requests":179345,"p50_ms":0.6,"p95_ms":9.7,"p99_ms":27.4,"error_rate":0,"dropped":655,"pass":true}
+RESULT {"scenario":"rate_5000","target_rps":5000,"achieved_rps":4946.6,"requests":222597,"p50_ms":0.6,"p95_ms":23.1,"p99_ms":56.9,"error_rate":0,"dropped":2318,"pass":false}
+RESULT {"scenario":"rate_6000","target_rps":6000,"achieved_rps":5834.1,"requests":262536,"p50_ms":0.8,"p95_ms":25.8,"p99_ms":64.3,"error_rate":0,"dropped":7466,"pass":false}
+time="2026-11-30T22:59:59Z" level=error msg="thresholds on metrics 'dropped_iterations{scenario:rate_1000}, dropped_iterations{scenario:rate_5000}, dropped_iterations{scenario:rate_6000}' have been crossed"

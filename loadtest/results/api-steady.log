@@ -1,0 +1,1 @@
+RESULT {"scenario":"rate_17","target_rps":17,"achieved_rps":17,"requests":15300,"p50_ms":1.9,"p95_ms":2.1,"p99_ms":2.5,"error_rate":0,"dropped":1,"pass":true}

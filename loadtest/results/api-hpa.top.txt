@@ -1,0 +1,6 @@
+06:53:39
+bagel-api-587f6bc486-9s4vm   161m   37Mi   
+bagel-api-587f6bc486-cwdxw   3m     37Mi   
+bagel-api-587f6bc486-tl79v   3m     37Mi   
+No resources found in staging namespace.
+hpa bagel-api   Deployment/bagel-api   cpu: 349m/540m   2     3     3     9h

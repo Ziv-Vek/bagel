@@ -13,8 +13,7 @@ dist/
 .coverage.*
 htmlcov/
 
-# --- Load test output (loadtest/) ---
-loadtest/results/
+# --- Load test output (loadtest/): results/ is committed; local k6 summaries are not ---
 *.k6-summary.json
 
 # --- Local secrets ---

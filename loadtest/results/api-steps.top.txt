@@ -1,0 +1,84 @@
+22:47:03
+bagel-api-5768d468b6-r5rrt   3m    37Mi   
+error: metrics not available yet
+22:47:18
+bagel-api-5768d468b6-r5rrt   3m    37Mi   
+k6 api-steps-m488v   163m   50Mi   
+22:47:32
+bagel-api-5768d468b6-r5rrt   100m   38Mi   
+k6 api-steps-m488v   145m   56Mi   
+22:47:47
+bagel-api-5768d468b6-r5rrt   206m   38Mi   
+k6 api-steps-m488v   144m   57Mi   
+22:48:02
+bagel-api-5768d468b6-r5rrt   205m   38Mi   
+k6 api-steps-m488v   45m   56Mi   
+22:48:17
+bagel-api-5768d468b6-r5rrt   130m   37Mi   
+k6 api-steps-m488v   45m   56Mi   
+22:48:32
+bagel-api-5768d468b6-r5rrt   119m   38Mi   
+k6 api-steps-m488v   166m   55Mi   
+22:48:47
+bagel-api-5768d468b6-r5rrt   377m   38Mi   
+k6 api-steps-m488v   283m   56Mi   
+22:49:02
+bagel-api-5768d468b6-r5rrt   380m   38Mi   
+k6 api-steps-m488v   282m   57Mi   
+22:49:16
+bagel-api-5768d468b6-r5rrt   228m   37Mi   
+k6 api-steps-m488v   299m   60Mi   
+22:49:32
+bagel-api-5768d468b6-r5rrt   499m   38Mi   
+k6 api-steps-m488v   440m   64Mi   
+22:49:47
+bagel-api-5768d468b6-r5rrt   766m   38Mi   
+k6 api-steps-m488v   443m   69Mi   
+22:50:03
+bagel-api-5768d468b6-r5rrt   762m   38Mi   
+k6 api-steps-m488v   164m   69Mi   
+22:50:17
+bagel-api-5768d468b6-r5rrt   293m   39Mi   
+k6 api-steps-m488v   358m   97Mi   
+22:50:32
+bagel-api-5768d468b6-r5rrt   1012m   47Mi   
+k6 api-steps-m488v   543m   150Mi   
+22:50:47
+bagel-api-5768d468b6-r5rrt   1019m   47Mi   
+k6 api-steps-m488v   543m   150Mi   
+22:51:02
+bagel-api-5768d468b6-r5rrt   1016m   47Mi   
+k6 api-steps-m488v   383m   149Mi   
+22:51:17
+bagel-api-5768d468b6-r5rrt   155m   46Mi   
+k6 api-steps-m488v   336m   159Mi   
+22:51:32
+bagel-api-5768d468b6-r5rrt   632m   47Mi   
+k6 api-steps-m488v   512m   173Mi   
+22:51:47
+bagel-api-5768d468b6-r5rrt   1008m   47Mi   
+k6 api-steps-m488v   504m   173Mi   
+22:52:02
+bagel-api-5768d468b6-r5rrt   1006m   47Mi   
+k6 api-steps-m488v   140m   172Mi   
+22:52:17
+bagel-api-5768d468b6-r5rrt   56m   46Mi   
+k6 api-steps-m488v   377m   173Mi   
+22:52:32
+bagel-api-5768d468b6-r5rrt   747m   47Mi   
+k6 api-steps-m488v   377m   173Mi   
+22:52:47
+bagel-api-5768d468b6-r5rrt   1006m   47Mi   
+k6 api-steps-m488v   508m   168Mi   
+22:53:02
+bagel-api-5768d468b6-r5rrt   996m   47Mi   
+k6 api-steps-m488v   493m   181Mi   
+22:53:17
+bagel-api-5768d468b6-r5rrt   33m   46Mi   
+k6 api-steps-m488v   77m   181Mi   
+22:53:32
+bagel-api-5768d468b6-r5rrt   817m   47Mi   
+k6 api-steps-m488v   508m   179Mi   
+22:53:46
+bagel-api-5768d468b6-r5rrt   1008m   47Mi   
+k6 api-steps-m488v   503m   197Mi   

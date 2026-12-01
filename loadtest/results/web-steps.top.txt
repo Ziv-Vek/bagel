@@ -1,0 +1,72 @@
+22:54:11
+bagel-web-5c8f8d8b89-m5khr   1m    3Mi   
+error: Metrics not available for pod dev/api-steps-m488v, age: 7m14.5566782s
+22:54:26
+bagel-web-5c8f8d8b89-m5khr   1m    3Mi   
+error: Metrics not available for pod dev/api-steps-m488v, age: 7m29.6761902s
+22:54:42
+bagel-web-5c8f8d8b89-m5khr   61m   4Mi   
+k6 web-steps-v48jb   484m   125Mi   
+22:54:56
+bagel-web-5c8f8d8b89-m5khr   98m   4Mi   
+k6 web-steps-v48jb   486m   129Mi   
+22:55:12
+bagel-web-5c8f8d8b89-m5khr   97m   4Mi   
+k6 web-steps-v48jb   275m   135Mi   
+22:55:27
+bagel-web-5c8f8d8b89-m5khr   9m    4Mi   
+k6 web-steps-v48jb   275m   135Mi   
+22:55:42
+bagel-web-5c8f8d8b89-m5khr   180m   4Mi   
+k6 web-steps-v48jb   577m   135Mi   
+22:55:57
+bagel-web-5c8f8d8b89-m5khr   180m   4Mi   
+k6 web-steps-v48jb   577m   135Mi   
+22:56:11
+bagel-web-5c8f8d8b89-m5khr   190m   4Mi   
+k6 web-steps-v48jb   595m   141Mi   
+22:56:26
+bagel-web-5c8f8d8b89-m5khr   66m   4Mi   
+k6 web-steps-v48jb   602m   146Mi   
+22:56:41
+bagel-web-5c8f8d8b89-m5khr   274m   4Mi   
+k6 web-steps-v48jb   602m   146Mi   
+22:56:56
+bagel-web-5c8f8d8b89-m5khr   271m   4Mi   
+k6 web-steps-v48jb   1055m   160Mi   
+22:57:11
+bagel-web-5c8f8d8b89-m5khr   281m   4Mi   
+k6 web-steps-v48jb   1044m   170Mi   
+22:57:26
+bagel-web-5c8f8d8b89-m5khr   71m   4Mi   
+k6 web-steps-v48jb   513m   180Mi   
+22:57:41
+bagel-web-5c8f8d8b89-m5khr   366m   4Mi   
+k6 web-steps-v48jb   1200m   214Mi   
+22:57:56
+bagel-web-5c8f8d8b89-m5khr   371m   4Mi   
+k6 web-steps-v48jb   1208m   202Mi   
+22:58:11
+bagel-web-5c8f8d8b89-m5khr   347m   4Mi   
+k6 web-steps-v48jb   1208m   202Mi   
+22:58:26
+bagel-web-5c8f8d8b89-m5khr   1m    4Mi   
+k6 web-steps-v48jb   498m   223Mi   
+22:58:41
+bagel-web-5c8f8d8b89-m5khr   364m   4Mi   
+k6 web-steps-v48jb   1094m   223Mi   
+22:58:56
+bagel-web-5c8f8d8b89-m5khr   467m   4Mi   
+k6 web-steps-v48jb   1348m   240Mi   
+22:59:11
+bagel-web-5c8f8d8b89-m5khr   467m   4Mi   
+k6 web-steps-v48jb   1315m   236Mi   
+22:59:26
+bagel-web-5c8f8d8b89-m5khr   276m   5Mi   
+k6 web-steps-v48jb   413m   236Mi   
+22:59:41
+bagel-web-5c8f8d8b89-m5khr   276m   5Mi   
+k6 web-steps-v48jb   1117m   258Mi   
+22:59:56
+bagel-web-5c8f8d8b89-m5khr   549m   5Mi   
+k6 web-steps-v48jb   1389m   262Mi   
